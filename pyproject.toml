@@ -1,0 +1,20 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mechrevo-cooler-control"
+version = "0.1.0"
+description = "Standalone Linux controller for TongFang LCT21001/LCT22002 liquid coolers"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "GPL-3.0-or-later" }
+dependencies = ["bleak>=0.22"]
+
+[project.scripts]
+mechrevo-cooler = "mechrevo_cooler.gui:main"
+mechrevo-cooler-scan = "mechrevo_cooler.scanner:main"
+mechrevo-cooler-daemon = "mechrevo_cooler.service:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mechrevo_cooler"]

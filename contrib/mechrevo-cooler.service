@@ -1,0 +1,15 @@
+[Unit]
+Description=Mechrevo cooler background connector
+Documentation=https://github.com/
+After=bluetooth.service
+Wants=bluetooth.service
+
+[Service]
+Type=simple
+ExecStart=/home/jc/projects/mechrevo-cooler-control/.venv/bin/mechrevo-cooler-daemon
+# Keep trying across reboots and transient BlueZ/adapter hiccups.
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

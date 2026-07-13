@@ -1,0 +1,10 @@
+// Allow a locally-active session to start/stop ONLY the mechrevo cooler
+// background service without a password. This lets the GUI release and reclaim
+// the single BLE connection from the daemon automatically.
+polkit.addRule(function (action, subject) {
+    if (action.id == "org.freedesktop.systemd1.manage-units" &&
+        action.lookup("unit") == "mechrevo-cooler.service" &&
+        subject.local && subject.active) {
+        return polkit.Result.YES;
+    }
+});
